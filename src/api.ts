@@ -16,6 +16,7 @@ export function useDiscovery(): DiscoveryState {
 	const [error, setError] = useState<string | null>(null);
 
 	const load = useCallback(async () => {
+		setLoading(true);
 		try {
 			const res = await fetch('/api/devices');
 			if (!res.ok) throw new Error(`Discovery failed (${res.status})`);

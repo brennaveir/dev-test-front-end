@@ -1,7 +1,8 @@
+import { HeartMinus, HeartPlus, RefreshCwIcon } from 'lucide-react';
 import { useState } from 'react';
 import LoginModal from './LoginModal';
 import DeviceSnapshot from './SnapshotImg';
-import { snapshotUrl, useDiscovery } from './api';
+import { useDiscovery } from './api';
 import type { Device, DeviceColumn } from './types';
 
 /**
@@ -11,7 +12,7 @@ import type { Device, DeviceColumn } from './types';
  * problem. Rip it up.
  */
 export default function App() {
-	const { devices, refresh } = useDiscovery();
+	const { devices, refresh, loading } = useDiscovery();
 	const [loginTarget, setLoginTarget] = useState<{
 		device: Device;
 		top: number;
@@ -25,14 +26,15 @@ export default function App() {
 			header: 'Actions',
 			info: (device) => (
 				<button
-					className="border border-black rounded-lg bg-gray-500 text-white p-2"
+					className={`border border-black rounded-lg  p-2 ${device.authState === 'ok' ? 'text-gray-500 bg-gray-900 cursor-not-allowed' : 'bg-gray-500 text-white'}`}
 					type="button"
+					disabled={device.authState === 'ok'}
 					onClick={(event) => {
 						const rect = event.currentTarget.getBoundingClientRect();
 						setLoginTarget({ device, top: rect.top, left: rect.right + 8 });
 					}}
 				>
-					Login{' '}
+					Login
 				</button>
 			),
 		},
@@ -41,14 +43,21 @@ export default function App() {
 			info: (device) => <DeviceSnapshot {...device} />,
 		},
 		{ header: 'Ip Address', info: (device) => device.ip },
-		{ header: 'Nickname', info: (device) => device.nickname },
+		{ header: 'Nickname', info: (device) => device.nickname ?? 'None' },
 		{ header: 'Model', info: (device) => device.model ?? 'Unknown' },
 		{ header: 'Serial Number', info: (device) => device.serial ?? 'Unknown' },
 		{ header: 'Mac Address', info: (device) => device.mac ?? 'Unknown' },
 		{ header: 'Firmware', info: (device) => device.firmware ?? 'Unknown' },
 		{ header: 'Group', info: (device) => device.group ?? 'Unknown' },
 		{ header: 'Type', info: (device) => device.kind ?? 'Unknown' },
-		{ header: 'Favorite', info: (device) => device.favorite ?? 'Unknown' },
+		{
+			header: 'Favorite',
+			info: (device) => (
+				<button type="button">
+					{device.favorite === false ? <HeartPlus /> : <HeartMinus />}
+				</button>
+			),
+		},
 		{
 			header: 'Online',
 			info: (device) => (device.online === true ? 'Online' : 'Offline'),
@@ -60,15 +69,34 @@ export default function App() {
 					? new Date(device.lastSeen).toLocaleString()
 					: 'Unknown',
 		},
-		{ header: 'Auth State', info: (device) => device.authState ?? 'Unknown' },
+		{
+			header: 'Auth State',
+			info: (device) =>
+				device.authState
+					? device.authState === 'ok'
+						? 'Unlocked'
+						: 'Locked'
+					: 'Unknown',
+		},
 	];
 
 	return (
 		<main>
-			<h1>Device Manager</h1>
-			<button type="button" onClick={refresh}>
-				refresh
-			</button>
+			<div className="p-2 m-2 flex justify-between">
+				<h1 className="text-4xl">Device Manager</h1>
+				<button
+					type="button"
+					onClick={refresh}
+					disabled={loading}
+					className={`border border-black rounded-lg ${loading ? 'bg-green-900 text-gray' : 'bg-green-500 p-2'}`}
+				>
+					<span className="flex ">
+						{loading ? 'Refreshing…' : 'Refresh'}
+						<RefreshCwIcon className={loading ? 'animate-spin' : ''} />
+					</span>
+				</button>
+			</div>
+
 			<table border={1} className="table-auto md:table-fixed m-5">
 				<thead className="border border-grey-800">
 					<tr>

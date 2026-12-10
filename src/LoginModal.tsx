@@ -63,7 +63,7 @@ export default function LoginModal({
 				<div>Log in to {device.ip}</div>
 				<div>
 					<input
-						className="border border-black m-2"
+						className={`border rounded-md m-2 ${failed ? 'border-red-500' : 'border-black'}`}
 						value={username}
 						onChange={(e) => setUsername(e.target.value)}
 						placeholder="username"
@@ -71,19 +71,23 @@ export default function LoginModal({
 				</div>
 				<div>
 					<input
-						className="border border-black m-2"
+						className={`border rounded-md m-2 ${failed ? 'border-red-500' : 'border-black'}`}
 						type="password"
 						value={password}
 						onChange={(e) => setPassword(e.target.value)}
 						placeholder="password"
 					/>
 				</div>
-				{failed ? <div>failed</div> : null}
+				{failed ? (
+					<div className="text-red-700">
+						Incorrect credentials. Please try again.
+					</div>
+				) : null}
 				<div className="flex justify-end">
 					<button
 						type="button"
 						onClick={onClose}
-						className="border border-black bg-gray-500 text-white rounded-lg p-1 m-1"
+						className="border border-black bg-gray-500 text-white rounded-lg p-1 m-1 hover:scale-110"
 					>
 						Cancel
 					</button>
@@ -91,7 +95,7 @@ export default function LoginModal({
 						type="button"
 						onClick={() => void submit()}
 						disabled={busy}
-						className="border border-black bg-gray-500 text-white rounded-lg p-1 m-1"
+						className="border border-black bg-gray-500 text-white rounded-lg p-1 m-1 hover:scale-110"
 					>
 						{busy ? 'Logging in...' : 'Login'}
 					</button>
