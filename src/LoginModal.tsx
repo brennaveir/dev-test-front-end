@@ -37,38 +37,66 @@ export default function LoginModal({
 
 	return (
 		<div
-			style={{
-				position: 'fixed',
-				top,
-				left,
-				border: '1px solid black',
-				background: 'white',
-				padding: 10,
-			}}
+			className="fixed inset-0 z-50"
+			onClick={onClose}
+			onKeyDown={(event) => event.stopPropagation()}
 		>
-			<div>Log in to {device.ip}</div>
-			<div>
-				<input
-					value={username}
-					onChange={(e) => setUsername(e.target.value)}
-					placeholder="username"
-				/>
+			<div
+				className="rounded-lg border border-gray-900 bg-white p-5"
+				style={{
+					position: 'fixed',
+					top,
+					left,
+				}}
+				onClick={(event) => event.stopPropagation()}
+				onKeyDown={(event) => event.stopPropagation()}
+			>
+				<div>
+					<button
+						type="button"
+						onClick={onClose}
+						className="text-bold absolute right-2 top-2 hover:scale-110"
+					>
+						X
+					</button>
+				</div>
+				<div>Log in to {device.ip}</div>
+				<div>
+					<input
+						className="border border-black m-2"
+						value={username}
+						onChange={(e) => setUsername(e.target.value)}
+						placeholder="username"
+					/>
+				</div>
+				<div>
+					<input
+						className="border border-black m-2"
+						type="password"
+						value={password}
+						onChange={(e) => setPassword(e.target.value)}
+						placeholder="password"
+					/>
+				</div>
+				{failed ? <div>failed</div> : null}
+				<div className="flex justify-end">
+					<button
+						type="button"
+						onClick={onClose}
+						className="border border-black bg-gray-500 text-white rounded-lg p-1 m-1"
+					>
+						Cancel
+					</button>
+					<button
+						type="button"
+						onClick={() => void submit()}
+						disabled={busy}
+						className="border border-black bg-gray-500 text-white rounded-lg p-1 m-1"
+					>
+						{busy ? 'Logging in...' : 'Login'}
+					</button>
+				</div>
 			</div>
-			<div>
-				<input
-					type="password"
-					value={password}
-					onChange={(e) => setPassword(e.target.value)}
-					placeholder="password"
-				/>
-			</div>
-			{failed ? <div>failed</div> : null}
-			<button type="button" onClick={() => void submit()} disabled={busy}>
-				{busy ? 'wait' : 'log in'}
-			</button>
-			<button type="button" onClick={onClose}>
-				cancel
-			</button>
 		</div>
 	);
 }

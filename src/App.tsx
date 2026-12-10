@@ -25,7 +25,7 @@ export default function App() {
 			header: 'Actions',
 			info: (device) => (
 				<button
-					className="border rounded-lg bg-gray-500 text-white p-2"
+					className="border border-black rounded-lg bg-gray-500 text-white p-2"
 					type="button"
 					onClick={(event) => {
 						const rect = event.currentTarget.getBoundingClientRect();
