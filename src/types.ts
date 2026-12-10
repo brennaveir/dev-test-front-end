@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 /**
  * The shape the discovery backend actually returns. Do not edit.
  *
@@ -21,4 +23,10 @@ export type Device = {
 	authState: 'unknown' | 'ok' | 'failed';
 	/** 'camera' for cameras. Other values, and undefined, happen. */
 	kind?: string;
+};
+
+// The shape of the columns used to display device info
+export type DeviceColumn = {
+	header: string;
+	info: (device: Device) => ReactNode;
 };

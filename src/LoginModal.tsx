@@ -7,10 +7,14 @@ import type { Device } from './types';
  */
 export default function LoginModal({
 	device,
+	top,
+	left,
 	onClose,
 	onDone,
 }: {
 	device: Device;
+	top: number;
+	left: number;
 	onClose: () => void;
 	onDone: () => void;
 }) {
@@ -35,8 +39,8 @@ export default function LoginModal({
 		<div
 			style={{
 				position: 'fixed',
-				top: 100,
-				left: 100,
+				top,
+				left,
 				border: '1px solid black',
 				background: 'white',
 				padding: 10,

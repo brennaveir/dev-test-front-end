@@ -11,7 +11,7 @@ This is our device discovery screen. It works, and it is bad.
 Download this as a ZIP rather than forking or cloning — we would rather see
 your own commit history than a fork of ours.
 
-You need [Bun](https://bun.sh).
+You need [Bun](https://bun.sh) to run this application's frontend and backend.
 
 Start by installing:
 
@@ -95,5 +95,5 @@ view**, and submit the link here:
 
 **https://forms.gle/YPATZtfQqkxXw5mW9**
 
-Please commit as you go rather than squashing at the end — we find the history
+Please commit as you go rather than squashing at the end. We find the history
 more interesting than the final diff.
